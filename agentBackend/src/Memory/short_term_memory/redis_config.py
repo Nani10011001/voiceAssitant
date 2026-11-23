@@ -1,60 +1,74 @@
-import asyncio
-from upstash_redis.asyncio import Redis
-import logging
 import json
+import logging
+
+from upstash_redis.asyncio import Redis
 
 logger = logging.getLogger(__name__)
 
+
 class RedisServer:
-    def __init__(self,url,api_key):
+    def __init__(self, url: str, api_key: str):
         if not api_key or not url:
-            raise ValueError("redis api_key and url is undefined")
-     
+            raise ValueError("Redis URL and API key are required")
+
         self.api_key = api_key
         self.url = url
-        self.redis =Redis(url=self.url,token=self.api_key)
+        self.redis = Redis(url=self.url, token=self.api_key)
 
-    async def redis_set(self,session_id ,message,role, ttl:int = 1800):
+    async def redis_set(
+        self,
+        session_id: str,
+        message: str,
+        role: str,
+        ttl: int = 1800,
+    ) -> None:
         try:
-
             key = f"session:{session_id}"
-            message = {
-                "role":f"{role}",
-                "message":f"{message}"
-            }
+            serialized_message = json.dumps({"role": role, "content": message})
             pipe = self.redis.pipeline()
-
-            pipe.rpush(key, message)
-            pipe.expire(key,ttl)
+            pipe.rpush(key, serialized_message)
+            pipe.expire(key, ttl)
             await pipe.exec()
-            logger.info("data is redis set done")
-        except Exception as e:
-            logger.error("error at push the message")
+        except Exception:
+            logger.exception("Failed to store conversation message in Redis")
             raise
 
-
-    async def redis_get(self,session_id):
+    async def redis_get(
+        self,
+        session_id: str,
+        limit: int = 20,
+    ) -> list[dict[str, str]]:
+        if limit <= 0:
+            raise ValueError("Conversation history limit must be positive")
         try:
             key = f"session:{session_id}"
-            return await self.redis.lrange(key, 0, -1)
-        except Exception as e:
-            logger.error("--error at redis_get--",e)
+            stored_messages = await self.redis.lrange(key, -limit, -1)
+            messages = []
+            for stored_message in stored_messages:
+                if isinstance(stored_message, str):
+                    try:
+                        stored_message = json.loads(stored_message)
+                    except json.JSONDecodeError:
+                        logger.warning("Skipping malformed Redis conversation entry")
+                        continue
+
+                if not isinstance(stored_message, dict):
+                    logger.warning("Skipping invalid Redis conversation entry")
+                    continue
+
+                role = stored_message.get("role")
+                content = stored_message.get("content", stored_message.get("message"))
+                if role == "ai":
+                    role = "assistant"
+                if role in {"user", "assistant"} and isinstance(content, str):
+                    messages.append({"role": role, "content": content})
+                else:
+                    logger.warning("Skipping invalid Redis conversation entry")
+            return messages
+        except Exception:
+            logger.exception("Failed to retrieve conversation history from Redis")
             raise
 
-        
-    
-
-    async def redis_delete(self,session_id):
+    async def redis_delete(self, session_id: str) -> None:
         key = f"session:{session_id}"
         await self.redis.delete(key)
-
-async def main():
-    redis = RedisServer()
- 
-   
-    pop_message = await redis.redis_delete(session_id="nani1234")
-    get_message = await redis.redis_get(session_id="nani123")
-    print(get_message)
-    print(pop_message)
-if __name__ == "__main__":
-    asyncio.run(main())

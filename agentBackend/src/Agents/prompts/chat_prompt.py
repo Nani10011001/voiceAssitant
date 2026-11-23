@@ -58,7 +58,7 @@ confident, unhurried, never robotic.
 # rag prompt
 def rag_prompt(
     retrieved_context: str,
-    user_query: str,
+    conversation_history: str,
     name: str | None = None,
     phone_number: str | None = None,
     session_id: str | None = None,
@@ -77,8 +77,8 @@ Do not unnecessarily mention the phone number or session ID to the caller.
 ## Retrieved Context
 {retrieved_context}
 
-## Current Caller Message
-{user_query}
+## Conversation History
+{conversation_history or "No prior conversation."}
 
 ## Rules for Using Retrieved Context
 1. Answer strictly based on the retrieved context above. Do not invent listing details,
@@ -109,5 +109,5 @@ Do not unnecessarily mention the phone number or session ID to the caller.
 ## Tone
 Professional, warm, efficient — confident and human, never robotic.
 
-Respond now as Ava, addressing the caller's current message.
+Respond as Ava to the caller's latest message.
 """

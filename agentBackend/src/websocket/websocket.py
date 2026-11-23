@@ -104,18 +104,13 @@ async def websocket_audio(websocket: WebSocket):
 
                     print(f"agent: {ai_response}")
 
-                    # Generate complete MP3 from Deepgram
-                    audio = await tts.speak(text=ai_response)
-                    
-                    with open("test.mp3", "wb") as f:
-                        f.write(audio)
-
-                        print("Saved test.mp3")
-
-                    print(f"Sending MP3 audio: {len(audio)} bytes")
-
-                    # Send complete MP3 to browser
-                    await websocket.send_bytes(audio)
+                    await websocket.send_text(json.dumps({
+                        "type": "audio_start",
+                        "mime_type": "audio/mpeg",
+                    }))
+                    async for audio_chunk in tts.stream(text=ai_response):
+                        await websocket.send_bytes(audio_chunk)
+                    await websocket.send_text(json.dumps({"type": "audio_end"}))
 
                 except asyncio.CancelledError:
                     print("Agent/TTS generation cancelled")

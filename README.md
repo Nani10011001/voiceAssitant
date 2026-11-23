@@ -131,8 +131,7 @@ When the visitor begins speaking during a response, the STT callback can cancel 
     │       └── pages/         # Enquiry/home page
     ├── backend/               # Express + TypeScript API
     │   └── src/
-    │       ├── Auth/          # Authentication modules
-    │       ├── Agent/         # Vapi integration
+    │  
     │       ├── Db/            # MongoDB connection
     │       ├── Form/          # Form service, controller, routes
     │       └── Validation/    # Zod validation
@@ -166,9 +165,7 @@ Create backend/.env with the variables used by the backend:
 
     PORT=4000
     MONG_URL=your_mongodb_connection_string
-    VAPI_API_KEY=your_vapi_api_key
-    VAPI_ASSISTANT_ID=your_vapi_assistant_id
-    VAPI_PHONE_NUMBER_ID=your_vapi_phone_number_id
+   
 
 Then run:
 

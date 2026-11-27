@@ -6,11 +6,16 @@ import authrouter from "./Auth/authRouter.js";
 import FormRouter from "./Form/Router/formRouter.js";
 import { DbManager } from "./Db/dbmanager.js";
 const app = express();
-app.use(cors({
-    origin: ["http://localhost:5173", process.env.FRONTEND_URL
-    ],
-    credentials: true
-}));
+const corsOptions = {
+    origin: ["http://localhost:5173", process.env.FRONTEND_URL],
+    credentials: true,
+    methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+    preflightContinue: false,
+    optionsSuccessStatus: 204
+};
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
+// Ensure this uses the same options
 app.use(express.json());
 app.use("/api", authrouter);
 app.use("/api", FormRouter);

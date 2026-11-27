@@ -8,10 +8,8 @@ import { DbManager } from "./Db/dbmanager.js";
 const app = express();
 const corsOptions = {
     origin: ["http://localhost:5173", process.env.FRONTEND_URL],
-    credentials: true,
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-    preflightContinue: false,
-    optionsSuccessStatus: 204
+    allowedHeaders: ["Content-Type"],
 };
 app.use(cors(corsOptions));
 // Ensure this uses the same options

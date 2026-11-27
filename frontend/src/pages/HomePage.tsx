@@ -26,37 +26,56 @@ const HomePage = (_props: Props) => {
   
     })
 
- const submitHandler = async(e:SyntheticEvent<HTMLFormElement>)=>{
-    e.preventDefault()
-    const {name,phoneNumber} = info
-    if(!name || !phoneNumber){
-return toast.error("all fields are requried")
-    }
-    setIsLoading(true)
 
-const {data} = await axios.post(`${import.meta.env.VITE_API_URL}/form/v1`,info)
-if(data.success){
-  const uiValue: boolean = data.success
-  console.log("uiValue: ",uiValue)
- setShowUi(uiValue) 
-  toast.success("data create info successfully")
-  setInfo({
-    name:"",
-    phoneNumber:""
-  })
-  const seesionIdData = data.formInfo.formSessionId
- 
- 
-   sessionStorage.setItem("sessionId",seesionIdData)
-   sessionStorage.setItem("user_name",data.formInfo.name)
-   sessionStorage.setItem("phone_number",data.formInfo.phoneNumber)
-   console.log("userPhoneNumber: ",data.formInfo.phoneNumber)
+const submitHandler = async (e: SyntheticEvent<HTMLFormElement>) => {
+  e.preventDefault();
 
-setIsLoading(false)
+  const { name, phoneNumber } = info;
 
-
-}
+  if (!name || !phoneNumber) {
+    toast.error("All fields are required");
+    return;
   }
+
+  setIsLoading(true);
+
+  try {
+    const { data } = await axios.post(
+      `${import.meta.env.VITE_API_URL}/form/v1`,
+      info
+    );
+
+    if (data.success) {
+      setShowUi(true);
+
+      sessionStorage.setItem(
+        "sessionId",
+        data.formInfo.formSessionId
+      );
+
+      sessionStorage.setItem("user_name", data.formInfo.name);
+      sessionStorage.setItem("phone_number", data.formInfo.phoneNumber);
+
+      setInfo({ name: "", phoneNumber: "" });
+
+      toast.success("Information submitted successfully");
+    }
+  } catch (error) {
+    console.error("Form submission error:", error);
+
+    if (axios.isAxiosError(error)) {
+      console.error("Response:", error.response?.data);
+      toast.error(
+        error.response?.data?.message || "Unable to submit form"
+      );
+    } else {
+      toast.error("Something went wrong");
+    }
+  } finally {
+    setIsLoading(false);
+  }
+};
+
   return (
     <main className='min-h-screen bg-black w-full relative'>
   

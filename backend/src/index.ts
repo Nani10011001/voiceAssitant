@@ -25,7 +25,7 @@ const corsOptions:corOptionsInterface = {
 };
 
 app.use(cors(corsOptions));
-app.options("*", cors(corsOptions));
+
  // Ensure this uses the same options
 app.use(express.json())
 app.use("/api",authrouter)

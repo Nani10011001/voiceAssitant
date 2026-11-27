@@ -8,25 +8,22 @@ import FormRouter from "./Form/Router/formRouter.js"
 import { DbManager } from "./Db/dbmanager.js"
 
 const app = express()
-interface corOptionsInterface {
-    origin:string[],
 
-    methods:string,
-    allowedHeaders:string[]
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+].filter((origin): origin is string => Boolean(origin));
 
-       
+app.use(
+  cors({
+    origin: allowedOrigins,
+    methods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
+  })
+);
 
-}
-const corsOptions:corOptionsInterface = {
-  origin: ["http://localhost:5173", process.env.FRONTEND_URL!],
-
-  methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-      allowedHeaders: ["Content-Type"],
-
-  
-};
-
-app.use(cors(corsOptions));
+console.log("frontend url origin config: ",allowedOrigins)
 
  // Ensure this uses the same options
 app.use(express.json())

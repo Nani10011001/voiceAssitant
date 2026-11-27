@@ -1,0 +1,1 @@
+{"version":3,"file":"form.d.ts","sourceRoot":"","sources":["../../src/Form/form.ts"],"names":[],"mappings":"AAGA,UAAU,aAAa;IACnB,IAAI,EAAC,MAAM,CAAC;IACZ,WAAW,EAAC,MAAM,CAAA;CACrB;AAED,qBAAa,WAAW;IAEd,WAAW,CAAC,QAAQ,EAAC,aAAa,GAAG,OAAO,CAAC;QAAE,SAAS,EAAE,GAAG,CAAA;KAAE,CAAC;CAiCzE"}

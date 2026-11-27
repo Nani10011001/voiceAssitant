@@ -1,0 +1,1 @@
+{"version":3,"file":"dbmanager.js","sourceRoot":"","sources":["../../src/Db/dbmanager.ts"],"names":[],"mappings":"AAAA,OAAO,aAAa,MAAM,mBAAmB,CAAC;AAQ9C,MAAM,OAAO,SAAS;IACW;IAA7B,YAA6B,SAA0B;QAA1B,cAAS,GAAT,SAAS,CAAiB;IAAG,CAAC;IAE3D,KAAK,CAAC,OAAO;QACT,MAAM,IAAI,CAAC,SAAS,CAAC,OAAO,CAAC,OAAO,EAAE,CAAC;IAC3C,CAAC;CACJ"}

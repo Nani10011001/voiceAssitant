@@ -9,13 +9,23 @@ import { DbManager } from "./Db/dbmanager.js"
 
 const app = express()
 app.use(
-    cors()
+    cors(
+        {
+            origin:["http://localhost:5173",
+            "https://vercel.com/jais-projects-410602a9/voice-assitant"],
+            credentials:true
+        }
+    )
 )
 app.use(express.json())
 app.use("/api",authrouter)
 app.use("/api",FormRouter)
 const PORT = process.env.PORT || 4000
-
+app.post("/health",(req,res)=>{
+    res.json({
+        status:"ok"
+    })
+})
 const mongodb = new mongodbSerive()
 const dbManager = new DbManager({
     mongodb

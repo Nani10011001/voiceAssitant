@@ -8,7 +8,7 @@ type Props = {}
 
 const HomePage = (_props: Props) => {
   const [isLoading, setIsLoading] = useState<boolean>(false)
-  const [, setShowSuccess] = useState<boolean>(false)
+
   const [showUi, setShowUi] = useState<boolean>(false)
 
   const handlerClose = () => {
@@ -34,7 +34,7 @@ return toast.error("all fields are requried")
     }
     setIsLoading(true)
 
-const {data} = await axios.post("http://localhost:4000/api/form/v1",info)
+const {data} = await axios.post(`${import.meta.env.VITE_API_URL}/form/v1`,info)
 if(data.success){
   const uiValue: boolean = data.success
   console.log("uiValue: ",uiValue)
@@ -53,7 +53,7 @@ if(data.success){
    console.log("userPhoneNumber: ",data.formInfo.phoneNumber)
 
 setIsLoading(false)
-setShowSuccess(true)
+
 
 }
   }

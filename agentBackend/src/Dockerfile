@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir "poetry>=2.0,<3.0"
 COPY pyproject.toml poetry.lock ./
 RUN poetry install --only main --no-root --no-interaction --no-ansi
 
-COPY . ./src
+COPY . .
 
 EXPOSE 8000
 

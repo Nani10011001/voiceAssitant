@@ -188,7 +188,7 @@ Then run:
 
     cd agentBackend
     poetry install
-    poetry run uvicorn src.server:app --reload --port 8000
+    poetry run uvicorn server:app  --reload --port 8000
 
 ### Configuration note
 

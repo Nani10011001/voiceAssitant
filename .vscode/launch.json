@@ -10,11 +10,12 @@
   "request": "launch",
   "module": "uvicorn",
   "args": [
-    "agentBackend.src.server:app",
+    "server:app",
+    
     "--reload"
   ],
   "jinja": true,
-  "cwd": "${workspaceFolder}"
+  "cwd": "${workspaceFolder}/agentBackend"
 }
     ]
 }

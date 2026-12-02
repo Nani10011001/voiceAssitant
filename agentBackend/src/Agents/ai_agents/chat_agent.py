@@ -3,13 +3,12 @@ from langgraph.graph.message import add_messages
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from dotenv import load_dotenv
 from typing import Annotated, Sequence, TypedDict
-from agents.service.llm_service import LLM_provider
-from agents.prompts.chat_prompt import chat_prompt,rag_prompt
+from Agents.service.llm_service import LLM_provider
+from Agents.prompts.chat_prompt import chat_prompt,rag_prompt
 from Memory.short_term_memory.redis_config import RedisServer
 import os
 from rag.rag_service import rag_serive
 from langsmith import traceable
-from pathlib import Path
 load_dotenv()
 groq_api_key= os.environ["GROQ_API"]
 if not groq_api_key:
@@ -17,16 +16,11 @@ if not groq_api_key:
 
 llm_parser = LLM_provider(api_key=groq_api_key,model_name="openai/gpt-oss-20b")#gpt-oss-20b
 api_key = os.environ["LLAMAPARSER_API_KEY"]
-rag_dir = Path(__file__).resolve().parents[2] / "rag"
-pdf_path = str(rag_dir / "Green_Valley_Residency_Brochure.pdf")
+pdf_path = r"C:\Users\nani9\OneDrive\Desktop\Projects\Agents\advanceVoiceAssistant\agentBackend\src\rag\Green_Valley_Residency_Brochure.pdf"
 redis_url = os.environ["UPSTASH_REDIS_REST_URL"]
 redis_api_key = os.environ["UPSTASH_REDIS_REST_TOKEN"]
     
-rag = rag_serive(
-    api_key=api_key,
-    file_path=pdf_path,
-    persit_dir=str(rag_dir / "rag_storage"),
-)
+rag = rag_serive(api_key=api_key,file_path=pdf_path,persit_dir=r"C:\Users\nani9\OneDrive\Desktop\Projects\Agents\advanceVoiceAssistant\agentBackend\src\rag\rag_storage")
 
 redis = RedisServer(url=redis_url,api_key=redis_api_key)
 

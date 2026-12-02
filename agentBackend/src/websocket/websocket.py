@@ -7,8 +7,8 @@ from dotenv import load_dotenv
 from fastapi import APIRouter, WebSocket
 from fastapi.websockets import WebSocketDisconnect
 
-from agents.graph.graph import agent
-from agents.service.conv_service import ConversationService
+from Agents.graph.graph import agent
+from Agents.service.conv_service import ConversationService
 from Deepgram.service.deepgram_stt_service import DeepgramService
 from Deepgram.service.deepgram_tts_serive import Deepgram_TTS_service
 

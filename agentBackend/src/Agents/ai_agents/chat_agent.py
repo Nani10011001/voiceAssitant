@@ -7,7 +7,7 @@ from Agents.service.llm_service import LLM_provider
 from Agents.prompts.chat_prompt import chat_prompt,rag_prompt
 from Memory.short_term_memory.redis_config import RedisServer
 import os
-from rag.rag_service import rag_serive
+from rag.rag_service import rag_service
 from langsmith import traceable
 load_dotenv()
 groq_api_key= os.environ["GROQ_API"]
@@ -20,7 +20,7 @@ pdf_path = r"C:\Users\nani9\OneDrive\Desktop\Projects\Agents\advanceVoiceAssista
 redis_url = os.environ["UPSTASH_REDIS_REST_URL"]
 redis_api_key = os.environ["UPSTASH_REDIS_REST_TOKEN"]
     
-rag = rag_serive(api_key=api_key,file_path=pdf_path,persit_dir=r"C:\Users\nani9\OneDrive\Desktop\Projects\Agents\advanceVoiceAssistant\agentBackend\src\rag\rag_storage")
+rag = rag_service(api_key=api_key,file_path=pdf_path,persist_dir=r"C:\Users\nani9\OneDrive\Desktop\Projects\Agents\advanceVoiceAssistant\agentBackend\src\rag\rag_storage")
 
 redis = RedisServer(url=redis_url,api_key=redis_api_key)
 

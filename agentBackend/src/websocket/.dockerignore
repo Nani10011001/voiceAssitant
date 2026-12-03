@@ -1,3 +1,4 @@
+
 .env
 .env.*
 .venv
@@ -7,3 +8,15 @@
 .pytest_cache
 .mypy_cache
 .ruff_cache
+
+# Python environments and build artifacts
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store

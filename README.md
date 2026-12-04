@@ -4,6 +4,23 @@ A full-stack, voice-first real-estate consultation prototype. Visitors submit th
 
 **Project status:** Active portfolio project. Core voice, agent-routing, retrieval, and memory components are present in the repository. Some URLs and file paths are still local-development configuration; see the setup and limitations sections.
 
+## 🚀 Live Demo
+ Before accessing the live application
+
+This project is deployed using Render's free-tier hosting. Backend services may become inactive after a period of inactivity.
+
+Before testing the live application:
+
+Open the [Express Backend Health Check](https://backend-voiceassistant.onrender.com/health).
+
+Open the [FastAPI AI Service Health Check](https://voiceassitant-agent.onrender.com/health).
+
+
+Allow the services some time to start.
+
+Once the services are active, open the voice assistant Agent Frontend.
+Open the [voice assistant](https://voiceassitant-agent.onrender.com)
+
 ## Problem Statement
 
 Property discovery commonly depends on static brochures, repetitive enquiry forms, and human follow-ups. A brochure may contain answers about unit types, amenities, location, and project details, but visitors must search it manually. A basic lead form captures contact information without helping the visitor explore the property. Text chat can help, but it does not provide the convenience of a natural spoken conversation.

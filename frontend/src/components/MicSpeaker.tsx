@@ -155,8 +155,9 @@ const startConversation = async () => {
     streamRef.current = stream;
 
     console.log("stream data:", stream);
-
-    const ws = new WebSocket("ws://localhost:8000/ws");
+const wsUrl = import.meta.env.VITE_URL_WS
+if(wsUrl!) console.log("wsurl is undefined") 
+    const ws = new WebSocket(`${wsUrl}`);
 
     wsRef.current = ws;
 

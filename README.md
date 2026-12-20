@@ -19,7 +19,7 @@ Open the [FastAPI AI Service Health Check](https://voiceassitant-agent.onrender.
 Allow the services some time to start.
 
 Once the services are active, open the voice assistant Agent Frontend.
-Open the [voice assistant](https://voiceassitant-agent.onrender.com)
+Open the [voice assistant](https://voice-assitant-eight.vercel.app/)
 
 ## Problem Statement
 

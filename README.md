@@ -21,6 +21,14 @@ Allow the services some time to start.
 Once the services are active, open the voice assistant Agent Frontend.
 Open the [voice assistant](https://voice-assitant-eight.vercel.app/)
 
+## Demo vedio
+
+
+
+
+https://github.com/user-attachments/assets/2952ab37-bf3d-4aa1-8667-692d1f7e3fb1
+
+
 ## Problem Statement
 
 Property discovery commonly depends on static brochures, repetitive enquiry forms, and human follow-ups. A brochure may contain answers about unit types, amenities, location, and project details, but visitors must search it manually. A basic lead form captures contact information without helping the visitor explore the property. Text chat can help, but it does not provide the convenience of a natural spoken conversation.

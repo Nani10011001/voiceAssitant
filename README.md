@@ -1,4 +1,5 @@
-<img width="63" height="150" alt="Voiceassitant-arch" src="https://github.com/user-attachments/assets/990c9f69-0665-4151-b2a5-59d428accef2" /># Green Valley Residency — AI Real Estate Voice Assistant
+
+# Green Valley Residency — AI Real Estate Voice Assistant
 
 A full-stack, voice-first real-estate consultation prototype. Visitors submit their contact details and then speak naturally with an AI assistant about Green Valley Residency.
 
